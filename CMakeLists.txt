@@ -44,11 +44,11 @@ if (ENABLE_CONAN)
     set(CMAKE_TOOLCHAIN_FILE "./conan_toolchain.cmake")
 
     execute_process(
-      COMMAND ${CONAN_EXECUTABLE} install .. --output-folder=. --build=missing --settings compiler.cppstd=20 --settings build_type=${CMAKE_BUILD_TYPE}
-      WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-      OUTPUT_VARIABLE conan_stdout
-      ERROR_VARIABLE conan_stderr
-      RESULT_VARIABLE conan_install_result
+            COMMAND ${CONAN_EXECUTABLE} install .. --output-folder=. --build=missing --settings compiler.cppstd=20 --settings build_type=${CMAKE_BUILD_TYPE}
+            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+            OUTPUT_VARIABLE conan_stdout
+            ERROR_VARIABLE conan_stderr
+            RESULT_VARIABLE conan_install_result
     )
 
     if (NOT conan_install_result EQUAL 0)
@@ -75,10 +75,10 @@ if(ENABLE_LTO AND (CMAKE_BUILD_TYPE MATCHES Release OR CMAKE_BUILD_TYPE MATCHES 
   include(CheckIPOSupported)
   check_ipo_supported(RESULT LTO_SUPPORTED OUTPUT error)
   if(LTO_SUPPORTED)
-      message(STATUS "IPO / LTO enabled")
-      set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
+    message(STATUS "IPO / LTO enabled")
+    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
   else()
-      message(FATAL_ERROR "IPO / LTO not supported: <${error}>")
+    message(FATAL_ERROR "IPO / LTO not supported: <${error}>")
   endif()
 endif()
 
@@ -145,8 +145,8 @@ include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/third_party/sol2/include)
 set(BOOST_COMPONENTS date_time iostreams program_options thread unit_test_framework)
 
 configure_file(
-  ${CMAKE_CURRENT_SOURCE_DIR}/include/util/version.hpp.in
-  ${CMAKE_CURRENT_BINARY_DIR}/include/util/version.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/include/util/version.hpp.in
+        ${CMAKE_CURRENT_BINARY_DIR}/include/util/version.hpp
 )
 file(GLOB UtilGlob src/util/*.cpp src/util/*/*.cpp)
 file(GLOB ExtractorGlob src/extractor/*.cpp src/extractor/*/*.cpp)
@@ -257,7 +257,7 @@ endif()
 # Configuring compilers
 include(cmake/warnings.cmake)
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fPIC -fcolor-diagnostics -ftemplate-depth=1024")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fPIC -fcolor-diagnostics -ftemplate-depth=1024")
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
   set(COLOR_FLAG "-fdiagnostics-color=auto")
   check_cxx_compiler_flag("-fdiagnostics-color=auto" HAS_COLOR_FLAG)
@@ -382,23 +382,23 @@ else()
   set(TBB_LIBRARIES TBB::tbb)
 
   set(BOOST_BASE_LIBRARIES
-    ${Boost_DATE_TIME_LIBRARY}
-    ${Boost_IOSTREAMS_LIBRARY}
-    ${Boost_THREAD_LIBRARY})
+          ${Boost_DATE_TIME_LIBRARY}
+          ${Boost_IOSTREAMS_LIBRARY}
+          ${Boost_THREAD_LIBRARY})
 
   set(BOOST_ENGINE_LIBRARIES
-    ${Boost_ZLIB_LIBRARY}
-    ${Boost_REGEX_LIBRARY}
-    ${BOOST_BASE_LIBRARIES})
+          ${Boost_ZLIB_LIBRARY}
+          ${Boost_REGEX_LIBRARY}
+          ${BOOST_BASE_LIBRARIES})
 
   # add a target to generate API documentation with Doxygen
   find_package(Doxygen)
   if(DOXYGEN_FOUND)
     configure_file(${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile @ONLY)
     add_custom_target(osrm_doc
-      ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile
-      WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-      COMMENT "Generating API documentation with Doxygen" VERBATIM
+            ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile
+            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+            COMMENT "Generating API documentation with Doxygen" VERBATIM
     )
   endif()
   # note libosmium depends on expat and bzip2
@@ -447,67 +447,67 @@ target_link_libraries(osrm-contract osrm_contract ${Boost_PROGRAM_OPTIONS_LIBRAR
 target_link_libraries(osrm-routed osrm ${Boost_PROGRAM_OPTIONS_LIBRARY} ${OPTIONAL_SOCKET_LIBS} ${ZLIB_LIBRARY})
 
 set(EXTRACTOR_LIBRARIES
-    ${BZIP2_LIBRARIES}
-    ${BOOST_BASE_LIBRARIES}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${EXPAT_LIBRARIES}
-    ${LUA_LIBRARIES}
-    ${OSMIUM_LIBRARIES}
-    ${TBB_LIBRARIES}
-    ${ZLIB_LIBRARY}
-    ${MAYBE_COVERAGE_LIBRARIES})
+        ${BZIP2_LIBRARIES}
+        ${BOOST_BASE_LIBRARIES}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${EXPAT_LIBRARIES}
+        ${LUA_LIBRARIES}
+        ${OSMIUM_LIBRARIES}
+        ${TBB_LIBRARIES}
+        ${ZLIB_LIBRARY}
+        ${MAYBE_COVERAGE_LIBRARIES})
 set(GUIDANCE_LIBRARIES
-    ${BOOST_BASE_LIBRARIES}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${LUA_LIBRARIES}
-    ${TBB_LIBRARIES}
-    ${MAYBE_COVERAGE_LIBRARIES})
+        ${BOOST_BASE_LIBRARIES}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${LUA_LIBRARIES}
+        ${TBB_LIBRARIES}
+        ${MAYBE_COVERAGE_LIBRARIES})
 set(PARTITIONER_LIBRARIES
-    ${BOOST_ENGINE_LIBRARIES}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${TBB_LIBRARIES}
-    ${MAYBE_RT_LIBRARY}
-    ${MAYBE_COVERAGE_LIBRARIES})
+        ${BOOST_ENGINE_LIBRARIES}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${TBB_LIBRARIES}
+        ${MAYBE_RT_LIBRARY}
+        ${MAYBE_COVERAGE_LIBRARIES})
 set(CUSTOMIZER_LIBRARIES
-    ${BOOST_ENGINE_LIBRARIES}
-    ${ZLIB_LIBRARY}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${TBB_LIBRARIES}
-    ${MAYBE_RT_LIBRARY}
-    ${MAYBE_COVERAGE_LIBRARIES})
+        ${BOOST_ENGINE_LIBRARIES}
+        ${ZLIB_LIBRARY}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${TBB_LIBRARIES}
+        ${MAYBE_RT_LIBRARY}
+        ${MAYBE_COVERAGE_LIBRARIES})
 set(UPDATER_LIBRARIES
-    ${BOOST_BASE_LIBRARIES}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${TBB_LIBRARIES}
-    ${MAYBE_RT_LIBRARY}
-    ${MAYBE_COVERAGE_LIBRARIES}
-    ${ZLIB_LIBRARY})
+        ${BOOST_BASE_LIBRARIES}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${TBB_LIBRARIES}
+        ${MAYBE_RT_LIBRARY}
+        ${MAYBE_COVERAGE_LIBRARIES}
+        ${ZLIB_LIBRARY})
 set(CONTRACTOR_LIBRARIES
-    ${BOOST_BASE_LIBRARIES}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${LUA_LIBRARIES}
-    ${TBB_LIBRARIES}
-    ${MAYBE_RT_LIBRARY}
-    ${MAYBE_COVERAGE_LIBRARIES})
+        ${BOOST_BASE_LIBRARIES}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${LUA_LIBRARIES}
+        ${TBB_LIBRARIES}
+        ${MAYBE_RT_LIBRARY}
+        ${MAYBE_COVERAGE_LIBRARIES})
 set(ENGINE_LIBRARIES
-    ${BOOST_ENGINE_LIBRARIES}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${TBB_LIBRARIES}
-    ${MAYBE_RT_LIBRARY}
-    ${MAYBE_COVERAGE_LIBRARIES}
-    ${ZLIB_LIBRARY})
+        ${BOOST_ENGINE_LIBRARIES}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${TBB_LIBRARIES}
+        ${MAYBE_RT_LIBRARY}
+        ${MAYBE_COVERAGE_LIBRARIES}
+        ${ZLIB_LIBRARY})
 set(STORAGE_LIBRARIES
-    ${BOOST_BASE_LIBRARIES}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${TBB_LIBRARIES}
-    ${MAYBE_RT_LIBRARY}
-    ${MAYBE_COVERAGE_LIBRARIES})
+        ${BOOST_BASE_LIBRARIES}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${TBB_LIBRARIES}
+        ${MAYBE_RT_LIBRARY}
+        ${MAYBE_COVERAGE_LIBRARIES})
 set(UTIL_LIBRARIES
-    ${BOOST_BASE_LIBRARIES}
-    ${CMAKE_THREAD_LIBS_INIT}
-    ${TBB_LIBRARIES}
-    ${MAYBE_COVERAGE_LIBRARIES}
-    ${ZLIB_LIBRARY})
+        ${BOOST_BASE_LIBRARIES}
+        ${CMAKE_THREAD_LIBS_INIT}
+        ${TBB_LIBRARIES}
+        ${MAYBE_COVERAGE_LIBRARIES}
+        ${ZLIB_LIBRARY})
 
 # Libraries
 target_link_libraries(osrm ${ENGINE_LIBRARIES})
@@ -611,9 +611,9 @@ if(BUILD_AS_SUBPROJECT)
   set(LibOSRM_LIBRARIES "osrm" PARENT_SCOPE)
   set(LibOSRM_DEPENDENT_LIBRARIES "${ENGINE_LIBRARIES}" PARENT_SCOPE)
   set(LibOSRM_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/include"
-                           "${CMAKE_CURRENT_SOURCE_DIR}/include/osrm"
-                           "${CMAKE_CURRENT_SOURCE_DIR}/third_party"
-                           "${DEPENDENCIES_INCLUDE_DIRS}" PARENT_SCOPE)
+          "${CMAKE_CURRENT_SOURCE_DIR}/include/osrm"
+          "${CMAKE_CURRENT_SOURCE_DIR}/third_party"
+          "${DEPENDENCIES_INCLUDE_DIRS}" PARENT_SCOPE)
   set(LibOSRM_LIBRARY_DIRS "${LibOSRM_LIBRARY_DIR}" PARENT_SCOPE)
 endif()
 
@@ -627,11 +627,36 @@ list(APPEND DEPENDENCIES_INCLUDE_DIRS "${PKGCONFIG_INCLUDE_DIR}")
 list(APPEND DEPENDENCIES_INCLUDE_DIRS "${PKGCONFIG_INCLUDE_DIR}/osrm")
 JOIN("-I${DEPENDENCIES_INCLUDE_DIRS}" " -I" PKGCONFIG_OSRM_INCLUDE_FLAGS)
 
+# TBB::tbb can be an IMPORTED library or an INTERFACE library (e.g. when using
+# oneTBB via Conan). TARGET_LINKER_FILE only works for real libs/executables,
+# so we compute a pkg-config representation that is safe for both cases.
+set(OSRM_TBB_PKGCONFIG_LIB "")
+
+if(TARGET TBB::tbb)
+  get_target_property(_osrm_tbb_type TBB::tbb TYPE)
+
+  if(_osrm_tbb_type STREQUAL "INTERFACE_LIBRARY")
+    # Interface-only targets don't have a linker file. Fall back to a conventional
+    # -ltbb flag, which matches how TBB is typically linked on most platforms.
+    set(OSRM_TBB_PKGCONFIG_LIB "-ltbb")
+  else()
+    # For proper IMPORTED / STATIC / SHARED libraries, preserve the existing
+    # behaviour of using the resolved linker file path.
+    set(OSRM_TBB_PKGCONFIG_LIB "$<TARGET_LINKER_FILE:TBB::tbb>")
+  endif()
+endif()
 
 if (NOT ENABLE_CONAN)
   foreach(engine_lib ${ENGINE_LIBRARIES})
-    if("${engine_lib}" MATCHES "^boost.*" OR "${engine_lib}" MATCHES "^TBB.*")
+    if("${engine_lib}" MATCHES "^boost.*")
       list(APPEND PKGCONFIG_DEPENDENT_LIBRARIES "$<TARGET_LINKER_FILE:${engine_lib}>")
+    elseif("${engine_lib}" STREQUAL "TBB::tbb")
+      if(OSRM_TBB_PKGCONFIG_LIB)
+        list(APPEND PKGCONFIG_DEPENDENT_LIBRARIES "${OSRM_TBB_PKGCONFIG_LIB}")
+      else()
+        # Fallback: keep previous behaviour if for some reason TBB::tbb is not a target.
+        list(APPEND PKGCONFIG_DEPENDENT_LIBRARIES "$<TARGET_LINKER_FILE:${engine_lib}>")
+      endif()
     else()
       list(APPEND PKGCONFIG_DEPENDENT_LIBRARIES "${engine_lib}")
     endif()
@@ -642,21 +667,21 @@ JOIN("${PKGCONFIG_DEPENDENT_LIBRARIES}" " " PKGCONFIG_OSRM_DEPENDENT_LIBRARIES)
 
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cmake/pkgconfig.in pkgconfig.configured @ONLY)
 file(GENERATE
-     OUTPUT
-     ${PROJECT_BINARY_DIR}/libosrm.pc
-     INPUT
-     ${PROJECT_BINARY_DIR}/pkgconfig.configured)
+        OUTPUT
+        ${PROJECT_BINARY_DIR}/libosrm.pc
+        INPUT
+        ${PROJECT_BINARY_DIR}/pkgconfig.configured)
 
 install(FILES ${PROJECT_BINARY_DIR}/libosrm.pc DESTINATION ${PKGCONFIG_LIBRARY_DIR}/pkgconfig)
 
 # uninstall target
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake_uninstall.cmake.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/cmake/cmake_uninstall.cmake"
-    IMMEDIATE @ONLY)
+        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cmake_uninstall.cmake.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/cmake/cmake_uninstall.cmake"
+        IMMEDIATE @ONLY)
 
 add_custom_target(osrm_uninstall
-    COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake/cmake_uninstall.cmake)
+        COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake/cmake_uninstall.cmake)
 
 
 # Modular build system: each directory registered here provides its own CMakeLists.txt
@@ -684,8 +709,8 @@ endif ()
 # add headers sanity check target that includes all headers independently
 set(check_headers_dir "${PROJECT_BINARY_DIR}/check-headers")
 file(GLOB_RECURSE headers_to_check
-  ${PROJECT_BINARY_DIR}/*.hpp
-  ${PROJECT_SOURCE_DIR}/include/*.hpp)
+        ${PROJECT_BINARY_DIR}/*.hpp
+        ${PROJECT_SOURCE_DIR}/include/*.hpp)
 foreach(header ${headers_to_check})
   if ("${header}" MATCHES ".*/include/nodejs/.*")
     # we do not check NodeJS bindings headers
