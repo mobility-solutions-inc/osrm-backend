@@ -356,6 +356,11 @@ if (ENABLE_CONAN)
 
   add_dependency_includes(${BZIP2_INCLUDE_DIR})
 
+
+  if (DEFINED lua_INCLUDE_DIRS)
+    add_dependency_includes(${lua_INCLUDE_DIRS})
+  endif()
+
   set(LUA_LIBRARIES lua::lua)
   if (LUA_FOUND)
     message(STATUS "Using Lua ${LUA_VERSION_STRING}")
@@ -372,12 +377,20 @@ else()
   find_package(EXPAT REQUIRED)
   find_package(BZip2 REQUIRED)
   find_package(Lua 5.2 REQUIRED)
-
+  if (NOT Lua_FOUND)
+    find_package(lua 5.2 CONFIG REQUIRED)
+  endif()
   add_dependency_includes(${Boost_INCLUDE_DIRS})
   add_dependency_includes(${TBB_INCLUDE_DIR})
   add_dependency_includes(${EXPAT_INCLUDE_DIRS})
   add_dependency_includes(${BZIP2_INCLUDE_DIR})
   add_dependency_includes(${LUA_INCLUDE_DIR})
+
+  if (DEFINED lua_INCLUDE_DIRS)
+    add_dependency_includes(${lua_INCLUDE_DIRS})
+  endif()
+
+  set(LUA_LIBRARIES lua::lua)
 
   set(TBB_LIBRARIES TBB::tbb)
 
